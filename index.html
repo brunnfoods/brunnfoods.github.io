@@ -681,7 +681,7 @@
           </div>
 
           <div class="lock-banner">
-            <strong>Payment Verification Required:</strong> Without 12 digit Transaction Ref. number, the page is blocked.
+            <strong>Payment Verification Required:</strong> Payment complete kiye bina WhatsApp order aage nahi badhega. Payment ke baad apna <strong>12-digit UPI UTR / Ref Number</strong> neeche dalein.
           </div>
 
           <label class="field-label" for="utrInput">12-Digit UPI UTR / Transaction Ref Number *</label>
@@ -689,7 +689,7 @@
 
           <label class="check-confirm">
             <input type="checkbox" id="upiPaidCheck" />
-            <span>I will send the payment screenshot on whatsapp</span>
+            <span>Maine upar diya gaya exact amount UPI se pay kar diya hai aur screenshot WhatsApp par share karunga.</span>
           </label>
         </div>
 
@@ -775,10 +775,10 @@
     // =========================================================================
     const CONFIG = {
       whatsappNumber: "917087481246",      // <-- APNA 10-DIGIT WHATSAPP NUMBER DALO (91 ke saath, bina +)
-      upiId: "maan86051-3@okhdfcbank",             // <-- APNA ASLI UPI ID DALO
+      upiId: "yourupi@okaxis",             // <-- APNA ASLI UPI ID DALO
       upiName: "BRUNN Artisanal Cookies",
       feedbackEmail: "brunnfoods@gmail.com",
-      secretPromoCode: "BRN26VIP",        // <-- TERA SECRET CODE (Website par kahin nahi dikhega)
+      secretPromoCode: "BRN26VIP",         // <-- TERA SECRET CODE (Website par kahin nahi dikhega)
       products: [
         {
           id: "p100",
@@ -805,7 +805,7 @@
           boxAddon: 30,
           boxLabel: "Upgrade to Luxury Gift Box",
           boxSub: "Premium box + golden ribbon + card",
-          secretDiscount: 29,
+          secretDiscount: 35,
           tag: "Most Popular"
         },
         {
@@ -813,11 +813,11 @@
           weight: "500g Royal Box",
           name: "BRUNN Noir Melt",
           desc: "Double-indulgence luxury assortment for gifting, celebrations, or true dark chocolate lovers.",
-          mrp: 899,
-          price: 579,
+          mrp: 849,
+          price: 559,
           hasBoxOption: false,
           boxAddon: 0,
-          secretDiscount: 45,
+          secretDiscount: 49,
           tag: "Best Value"
         }
       ],
@@ -927,7 +927,7 @@
       const sumEl = document.getElementById("cartSummary");
 
       if (t.lines.length === 0) {
-        sumEl.innerHTML = `<div class="summary-empty">please select minimum one cookie pack✅.</div>`;
+        sumEl.innerHTML = `<div class="summary-empty">Please select minimum one pack.</div>`;
       } else {
         sumEl.innerHTML = t.lines.map(l => `
           <div class="summary-item">
@@ -1007,14 +1007,14 @@
       errEl.style.display = "none";
 
       if (t.totalQty === 0) {
-        return showCheckoutError("Please firstly select minimum one cookie pack.");
+        return showCheckoutError("Pehle select minimum one cookie pack.");
       }
 
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
       if (!name || phone.length < 10 || !addr) {
-        return showCheckoutError("Please fill your name, address and Mobile number.");
+        return showCheckoutError("Please fill your name, address and mobile number.");
       }
 
       let utr = "";
@@ -1024,10 +1024,10 @@
         const isFakePattern = /^(\d)\1{11}$/.test(utr) || utr === "123456789012";
 
         if (!/^\d{12}$/.test(utr) || isFakePattern) {
-          return showCheckoutError("Firstly complete your payment.");
+          return showCheckoutError("Payment is not completed yet.");
         }
         if (!paidChecked) {
-          return showCheckoutError("Please tick payment confirmation box.");
+          return showCheckoutError("Please tick the payment confirmation checkbox.");
         }
       }
 
@@ -1043,8 +1043,8 @@ ${state.promoApplied ? `*Privilege Code Discount:* -₹${t.disc}\n` : ''}*Total 
 *Payment Mode:* ${state.paymentMode === 'UPI' ? 'UPI PAID (Verify UTR)' : 'Cash on Delivery (COD)'}
 ${state.paymentMode === 'UPI' ? `*UPI UTR / Ref No:* ${utr}\n_(Attaching payment screenshot)_` : ''}
 
-*Customer Details:
-Name: ${n
+*Customer Details:*
+Name: ${name}
 Phone: ${phone}
 Address: ${addr}`;
 
@@ -1082,7 +1082,7 @@ Address: ${addr}`;
       const btn = document.getElementById("fbSubmitBtn");
 
       if (!name || !text) {
-        status.innerHTML = `<div class="msg-error">Please fill your name and feedback box.</div>`;
+        status.innerHTML = `<div class="msg-error">Fill your name and feedback section.</div>`;
         return;
       }
 
@@ -1106,9 +1106,9 @@ Address: ${addr}`;
         renderReviews(CONFIG.initialReviews);
         document.getElementById("fbName").value = "";
         document.getElementById("fbText").value = "";
-        status.innerHTML = `<div class="msg-success">✓ Thank you! Aapka feedback BRUNN founder ko mil gaya hai.</div>`;
+        status.innerHTML = `<div class="msg-success">✓ Thank you! BRUNN received your feedback.</div>`;
       } catch (e) {
-        status.innerHTML = `<div class="msg-error">Network issue — please "Send via WhatsApp" button use karein.</div>`;
+        status.innerHTML = `<div class="msg-error">Network issue — please "Send via WhatsApp" ✅.</div>`;
       } finally {
         btn.disabled = false;
         btn.textContent = "Submit Feedback";
