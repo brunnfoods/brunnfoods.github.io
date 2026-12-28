@@ -927,7 +927,7 @@
       const sumEl = document.getElementById("cartSummary");
 
       if (t.lines.length === 0) {
-        sumEl.innerHTML = `<div class="summary-empty">Abhi koi pack select nahi kiya gaya hai. Upar se kam se kam 1 pack add karein.</div>`;
+        sumEl.innerHTML = `<div class="summary-empty">please select minimum one cookie pack✅.</div>`;
       } else {
         sumEl.innerHTML = t.lines.map(l => `
           <div class="summary-item">
@@ -1007,14 +1007,14 @@
       errEl.style.display = "none";
 
       if (t.totalQty === 0) {
-        return showCheckoutError("Pehle upar se kam se kam 1 cookie pack select karein.");
+        return showCheckoutError("Please firstly select minimum one cookie pack.");
       }
 
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
       if (!name || phone.length < 10 || !addr) {
-        return showCheckoutError("Please apna Name, 10-digit Phone Number aur Delivery Address bharein.");
+        return showCheckoutError("Please fill your name, address and Mobile number.");
       }
 
       let utr = "";
@@ -1024,10 +1024,10 @@
         const isFakePattern = /^(\d)\1{11}$/.test(utr) || utr === "123456789012";
 
         if (!/^\d{12}$/.test(utr) || isFakePattern) {
-          return showCheckoutError("Payment Abhi Complete Nahi Hui! Pehle UPI se ₹" + t.grand + " pay karein aur apna valid 12-digit UTR / Ref Number enter karein — bina UTR ke WhatsApp order aage nahi badhega.");
+          return showCheckoutError("Firstly complete your payment.");
         }
         if (!paidChecked) {
-          return showCheckoutError("Please payment confirmation checkbox tick karein.");
+          return showCheckoutError("Please tick payment confirmation box.");
         }
       }
 
@@ -1043,8 +1043,8 @@ ${state.promoApplied ? `*Privilege Code Discount:* -₹${t.disc}\n` : ''}*Total 
 *Payment Mode:* ${state.paymentMode === 'UPI' ? 'UPI PAID (Verify UTR)' : 'Cash on Delivery (COD)'}
 ${state.paymentMode === 'UPI' ? `*UPI UTR / Ref No:* ${utr}\n_(Attaching payment screenshot)_` : ''}
 
-*Customer Details:*
-Name: ${name}
+*Customer Details:
+Name: ${n
 Phone: ${phone}
 Address: ${addr}`;
 
@@ -1082,7 +1082,7 @@ Address: ${addr}`;
       const btn = document.getElementById("fbSubmitBtn");
 
       if (!name || !text) {
-        status.innerHTML = `<div class="msg-error">Please apna naam aur feedback likhein.</div>`;
+        status.innerHTML = `<div class="msg-error">Please fill your name and feedback box.</div>`;
         return;
       }
 
